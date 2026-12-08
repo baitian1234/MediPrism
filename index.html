@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>医路有据 MediPrism | 第十一届华为 ICT 大赛创新赛</title>
+  <meta name="description" content="医路有据 MediPrism：基于华为 ModelEngine Nexent、以可进化医学知识图谱为核心、面向患者、医生与科研人员的医疗数据复用智能体。">
+  <meta name="author" content="陈祖彬, 蒲思翰, 邢玥茗, 王正">
+  <meta property="og:title" content="医路有据 MediPrism：基于可进化医学知识图谱、面向多角色的医疗数据复用智能体">
+  <meta property="og:description" content="一次整理、三端复用：E–M–D 分层图谱可溯源推理 + 知识半自动增量更新。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+
+  <nav class="topnav" aria-label="页面导航">
+    <div class="container">
+      <a class="topnav-brand" href="#top">医路有据 <span>MediPrism</span></a>
+      <div class="topnav-links">
+        <a href="#overview">概述</a>
+        <a href="#problem">痛点</a>
+        <a href="#approach">方法</a>
+        <a href="#demo">演示</a>
+        <a href="#results">结果</a>
+      </div>
+    </div>
+  </nav>
+
+  <button class="scroll-to-top" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24"><path d="M12 7.5 4.5 15l1.4 1.4L12 10.3l6.1 6.1 1.4-1.4z"/></svg>
+  </button>
+
+  <!-- ================= 1 · HERO + OVERVIEW ================= -->
+  <header class="hero" id="top">
+    <div class="container">
+      <p class="eyebrow-line"><span></span>第十一届华为 ICT 大赛 · 创新赛 · 赛题 3<span></span></p>
+      <h1 class="hero-title">
+        <strong>医路有据 MediPrism</strong>
+        <span>基于可进化医学知识图谱、面向多角色的医疗数据复用智能体</span>
+      </h1>
+      <p class="hero-authors">陈祖彬 · 蒲思翰 · 邢玥茗<em>指导老师：王正</em></p>
+      <p class="hero-affil">武汉大学</p>
+      <div class="hero-links">
+        <a class="btn" href="static/MediPrism-design-doc.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M7 3.75A1.75 1.75 0 0 1 8.75 2h4.69c.46 0 .9.18 1.23.51l3.82 3.82c.33.33.51.77.51 1.23v12.69A1.75 1.75 0 0 1 17.25 22h-8.5A1.75 1.75 0 0 1 7 20.25V3.75Zm6 .75v2.75c0 .41.34.75.75.75h2.75L13 4.5Z"/></svg>
+          设计文档
+        </a>
+        <a class="btn" href="https://github.com/baitian1234/GastroMAS-Complete" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12A11.5 11.5 0 0 0 8.36 22.06c.58.1.79-.25.79-.56 0-.28-.01-1.2-.02-2.17-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.54-.29-5.22-1.27-5.22-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.47.11-3.07 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.6.23 2.78.11 3.07.73.8 1.18 1.82 1.18 3.07 0 4.38-2.69 5.35-5.24 5.63.41.36.78 1.08.78 2.19 0 1.58-.01 2.85-.01 3.24 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          代码
+        </a>
+        <a class="btn btn--ghost" href="#demo">
+          <svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+          系统演示
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="overview">
+    <div class="container narrow centered">
+      <p class="eyebrow">Overview</p>
+      <h2 class="section-title">一次整理，三端复用</h2>
+      <p class="lead">
+        医疗机构沉淀了大量分散的病历、检验与影像，却难以被反复利用；医学指南又在持续更新。
+        MediPrism 基于<strong>华为 ModelEngine Nexent</strong>，以 7 个 Skill 编排 30 项 MCP 工具，
+        把分散资料整理成<strong>可溯源的病例证据</strong>，经 <strong>E–M–D 分层知识图谱</strong>推理后按角色交付给患者、医生与科研人员；
+        同时以<strong>实体级变更检测</strong>让知识库半自动、可回滚地持续进化。
+      </p>
+      <div class="stat-band">
+        <div class="stat"><b><span data-count="84.58">84.58</span><small>%</small></b><span>分层推理首选答案准确率<br>较纯大模型 +18.91 pp</span></div>
+        <div class="stat"><b><span data-count="4.18">4.18</span><small>×</small></b><span>知识增量更新提速<br>相对全量重建</span></div>
+        <div class="stat"><b><span data-count="1957" data-comma="1">1,957</span></b><span>胸片专科图谱节点<br>3,885 条可溯源关系</span></div>
+        <div class="stat"><b>7<small>×</small>30</b><span>Skill × MCP 工具<br>9 项跨 Skill 复用</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 · PROBLEM ================= -->
+  <section class="section tinted" id="problem">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why it matters</p>
+        <h2 class="section-title">五项核心痛点</h2>
+        <p class="section-sub">现有医疗智能体多停留在“回答一次问题、推荐一个科室”，资料复用、依据溯源与知识演进仍未闭环。</p>
+      </div>
+
+      <figure class="fig pain-fig reveal">
+        <div class="fig-scroll">
+          <svg class="lineart" viewBox="0 0 1100 470" role="img" aria-label="五项核心痛点：资料分散、依据难溯源、知识更新快、病情说不全、报告看不懂">
+            <!-- group tags -->
+            <g>
+              <rect x="40" y="10" width="150" height="26" rx="13" fill="#e4efeb" stroke="#aac3ba"/>
+              <text class="tx tag g" x="115" y="27.5">技术痛点 · 资料与知识</text>
+              <rect x="878" y="62" width="140" height="26" rx="13" fill="#f6ece7" stroke="#dcbcae"/>
+              <text class="tx tag w" x="948" y="79.5">适人化痛点 · 使用者</text>
+            </g>
+
+            <!-- connectors -->
+            <g stroke="#c9cdc3" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
+              <path d="M550,230 L300,82"/><path d="M550,230 L215,232"/><path d="M550,230 L300,382"/>
+              <path d="M550,230 L820,142"/><path d="M550,230 L820,322"/>
+            </g>
+            <!-- friction markers -->
+            <g class="xmark">
+              <g transform="translate(404.5,143.9)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g transform="translate(358.5,231.1)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g transform="translate(404.5,318.5)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g transform="translate(707.8,178.6)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g transform="translate(707.7,283.7)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+            </g>
+
+            <!-- hub : hospital -->
+            <circle cx="550" cy="230" r="92" fill="#f7f8f4" stroke="#2b2f2a" stroke-width="1.6"/>
+            <circle cx="550" cy="230" r="80" fill="none" stroke="#c9cdc3" stroke-width="1.2" stroke-dasharray="2 5"/>
+            <g class="la">
+              <path d="M506,232 H594"/>
+              <rect x="520" y="192" width="60" height="40" fill="#fff"/>
+              <rect x="535" y="170" width="30" height="22" fill="#fff"/>
+              <path d="M550,175 v12 M544,181 h12" stroke="#a05d47" stroke-width="2.4"/>
+              <rect x="544" y="214" width="12" height="18" fill="#e4efeb"/>
+              <rect x="526" y="199" width="10" height="8"/><rect x="564" y="199" width="10" height="8"/>
+              <rect x="526" y="215" width="10" height="8"/><rect x="564" y="215" width="10" height="8"/>
+            </g>
+            <text class="tx hub-t" x="550" y="260">医疗机构</text>
+            <text class="tx hub-s" x="550" y="280">沉睡资料 · 三类用户</text>
+
+            <!-- 01 资料分散 -->
+            <g transform="translate(300,82)">
+              <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
+              <g class="la">
+                <g transform="rotate(-14 -14 -7)"><rect x="-26" y="-22" width="20" height="26" rx="2" fill="#fff"/><path d="M-22,-15 h12 M-22,-10 h12 M-22,-5 h8" stroke-width="1.1"/></g>
+                <g transform="rotate(10 9 -12)"><rect x="-2" y="-25" width="22" height="24" rx="2" fill="#fff"/><path d="M9,-22 v18 M9,-19 q-5,1 -8,4 M9,-19 q5,1 8,4 M9,-13 q-5,1 -8,4 M9,-13 q5,1 8,4" stroke-width="1.1"/></g>
+                <rect x="-8" y="4" width="28" height="18" rx="2" fill="#fff"/><path d="M-8,10 h28 M-8,16 h28 M1,4 v18 M11,4 v18" stroke-width="1.1"/>
+                <path d="M26,-28 l5,-4 M28,-20 l6,-1 M-30,18 l-5,3" stroke="#28645a"/>
+              </g>
+              <circle cx="-33" cy="-33" r="12" fill="#28645a"/><text class="tx badge" x="-33" y="-29.5">01</text>
+            </g>
+            <text class="tx p-title" x="242" y="70" text-anchor="end">资料分散</text>
+            <text class="tx p-stat g" x="242" y="101" text-anchor="end">77.9%</text>
+            <text class="tx p-lbl" x="242" y="120" text-anchor="end">患者需带两类以上资料</text>
+
+            <!-- 02 依据难溯源 -->
+            <g transform="translate(215,232)">
+              <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
+              <g class="la">
+                <path d="M-14.5,7 L-3.5,-7"/>
+                <path d="M3.5,-7 L7.5,-1.5 M11,3 L14.5,7" stroke-dasharray="3 3"/>
+                <path d="M-11,13 H11" stroke-dasharray="3 3" stroke="#92968e"/>
+                <circle cx="-18" cy="12" r="6.5" fill="#fff"/>
+                <circle cx="0" cy="-12" r="6.5" fill="#fff"/>
+                <circle cx="18" cy="12" r="6.5" fill="#fff"/>
+              </g>
+              <text class="tx q" x="17" y="-6">?</text>
+              <circle cx="-33" cy="-33" r="12" fill="#28645a"/><text class="tx badge" x="-33" y="-29.5">02</text>
+            </g>
+            <text class="tx p-title" x="157" y="220" text-anchor="end">依据难溯源</text>
+            <text class="tx p-stat g" x="157" y="251" text-anchor="end">60.3%</text>
+            <text class="tx p-lbl" x="157" y="270" text-anchor="end">医生担忧核对负担</text>
+
+            <!-- 03 知识更新快 -->
+            <g transform="translate(300,382)">
+              <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
+              <g class="la">
+                <path d="M-24,-2 C-16,-6 -6,-6 0,-1 C6,-6 16,-6 24,-2 V22 C16,18 6,18 0,23 C-6,18 -16,18 -24,22 Z" fill="#fff"/>
+                <path d="M0,-1 V23"/>
+                <path d="M-18,6 q8,-3 14,0 M-18,12 q8,-3 14,0 M4,6 q8,-3 14,0 M4,12 q8,-3 14,0" stroke-width="1.1"/>
+                <path d="M8.5,-14 A9,9 0 1 1 5.5,-24" stroke="#28645a" stroke-width="1.8"/>
+                <path d="M5.5,-24 l0.8,-5 M5.5,-24 l-4.8,-1.2" stroke="#28645a" stroke-width="1.8"/>
+              </g>
+              <circle cx="-33" cy="-33" r="12" fill="#28645a"/><text class="tx badge" x="-33" y="-29.5">03</text>
+            </g>
+            <text class="tx p-title" x="242" y="370" text-anchor="end">知识更新快</text>
+            <text class="tx p-stat g" x="242" y="401" text-anchor="end">34 项</text>
+            <text class="tx p-lbl" x="242" y="420" text-anchor="end">数据元标准同年施行</text>
+
+            <!-- 04 病情说不全 -->
+            <g transform="translate(820,142)">
+              <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
+              <g class="la">
+                <path d="M-24,-16 h48 a4,4 0 0 1 4,4 v20 a4,4 0 0 1 -4,4 h-30 l-10,9 v-9 h-8 a4,4 0 0 1 -4,-4 v-20 a4,4 0 0 1 4,-4 z" fill="#fff"/>
+                <circle cx="-12" cy="-2" r="3.2" fill="#2b2f2a" stroke="none"/>
+                <circle cx="0" cy="-2" r="3.2" fill="#2b2f2a" stroke="none"/>
+                <circle cx="12" cy="-2" r="3.6" stroke="#a05d47" stroke-dasharray="2 2"/>
+              </g>
+              <circle cx="33" cy="-33" r="12" fill="#a05d47"/><text class="tx badge" x="33" y="-29.5">04</text>
+            </g>
+            <text class="tx p-title" x="878" y="132">病情说不全</text>
+            <text class="tx p-stat w" x="878" y="163">88.2%</text>
+            <text class="tx p-lbl" x="878" y="182">医生需反复补问</text>
+
+            <!-- 05 报告看不懂 -->
+            <g transform="translate(820,322)">
+              <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
+              <g class="la">
+                <rect x="-22" y="-26" width="34" height="44" rx="3" fill="#fff"/>
+                <path d="M-16,-17 h20 M-16,-10 q3,-3 6,0 t6,0 t6,0 M-16,-3 h16 M-16,4 q3,-3 6,0 t6,0" stroke-width="1.2"/>
+              </g>
+              <circle cx="13" cy="14" r="11" fill="#a05d47"/>
+              <text class="tx q-w" x="13" y="19">?</text>
+              <circle cx="33" cy="-33" r="12" fill="#a05d47"/><text class="tx badge" x="33" y="-29.5">05</text>
+            </g>
+            <text class="tx p-title" x="878" y="312">报告看不懂</text>
+            <text class="tx p-stat w" x="878" y="343">77.0%</text>
+            <text class="tx p-lbl" x="878" y="362">患者看不懂术语</text>
+          </svg>
+        </div>
+        <figcaption><b>图 1.</b> 五项核心痛点，数据来自 5 家医院 562 位患者、68 位医生的问卷调研。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 3 · APPROACH ================= -->
+  <section class="section" id="approach">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Our approach</p>
+        <h2 class="section-title">两条业务流，一张版本化图谱</h2>
+        <p class="section-sub">病例服务与知识维护两条流程，经 E–M–D 版本化知识图谱相连，运行在 Nexent 的 Skill × MCP 编排之上。</p>
+      </div>
+
+      <figure class="fig arch-fig reveal">
+        <div class="fig-scroll">
+          <svg class="lineart" viewBox="0 0 1100 580" role="img" aria-label="MediPrism 总体架构线稿：病例服务与知识维护两条流程通过 E–M–D 版本化知识图谱连接">
+            <defs>
+              <marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#28645a"/></marker>
+              <marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a05d47"/></marker>
+              <marker id="aN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#92968e"/></marker>
+            </defs>
+
+            <!-- Nexent enclosure -->
+            <rect x="12" y="26" width="1076" height="542" rx="16" fill="none" stroke="#c9cdc3" stroke-width="1.4" stroke-dasharray="6 5"/>
+            <rect x="32" y="13" width="262" height="26" rx="13" fill="#171916"/>
+            <g fill="none" stroke="#fff" stroke-width="1.4"><circle cx="50" cy="26" r="3.5"/><path d="M50,22.5 V18 M53.5,26 H58 M50,29.5 V34 M46.5,26 H42"/></g>
+            <text class="tx tab" x="66" y="30.5">Nexent 主 Agent · 7 Skills × 30 MCP</text>
+
+            <!-- lane tags -->
+            <circle cx="40" cy="70" r="4" fill="#28645a"/><text class="tx lane g" x="52" y="74.5">病例服务</text>
+            <circle cx="40" cy="384" r="4" fill="#a05d47"/><text class="tx lane w" x="52" y="388.5">知识维护</text>
+
+            <!-- ============ CASE LANE (y = 140) ============ -->
+            <!-- loops -->
+            <path d="M790,100 C790,60 110,60 110,100" fill="none" stroke="#a05d47" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aW)"/>
+            <path d="M772,101 Q672,80 572,104" fill="none" stroke="#28645a" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aG)"/>
+            <circle cx="450" cy="70" r="13" fill="#f6ece7" stroke="#a05d47" stroke-width="1.5"/>
+            <text class="tx q-w2" x="450" y="75.5">?</text>
+            <text class="tx small w" x="450" y="49" text-anchor="middle">S4 补充追问</text>
+
+            <!-- inputs -->
+            <g class="la" transform="translate(110,140)">
+              <g transform="rotate(-10)"><rect x="-40" y="-34" width="34" height="44" rx="3" fill="#fff"/><path d="M-34,-25 h20 M-34,-18 h22 M-34,-11 h16 M-34,-4 h20" stroke-width="1.1"/></g>
+              <g transform="rotate(7)"><rect x="-8" y="-38" width="38" height="44" rx="3" fill="#eef0ec"/><path d="M11,-33 v32 M11,-29 q-8,1 -12,6 M11,-29 q8,1 12,6 M11,-21 q-8,1 -12,6 M11,-21 q8,1 12,6 M11,-13 q-8,1 -12,6 M11,-13 q8,1 12,6" stroke-width="1.1"/></g>
+              <rect x="-14" y="6" width="40" height="28" rx="3" fill="#fff"/><path d="M-14,15 h40 M-14,24 h40 M0,6 v28 M13,6 v28" stroke-width="1.1"/>
+              <path d="M-44,14 h18 a3,3 0 0 1 3,3 v10 a3,3 0 0 1 -3,3 h-10 l-6,5 v-5 h-2 a3,3 0 0 1 -3,-3 v-10 a3,3 0 0 1 3,-3 z" fill="#f6ece7"/>
+            </g>
+            <text class="tx lbl" x="110" y="205">多源资料</text>
+
+            <!-- S1 evidence cards -->
+            <g class="la" transform="translate(300,140)">
+              <rect x="-42" y="-33" width="84" height="18" rx="4" fill="#fff"/>
+              <rect x="-42" y="-9" width="84" height="18" rx="4" fill="#fff"/>
+              <rect x="-42" y="15" width="84" height="18" rx="4" fill="#fff"/>
+              <path d="M-21,-27 h34 M-21,-21 h22 M-21,-3 h34 M-21,3 h22 M-21,21 h34 M-21,27 h22" stroke-width="1.1"/>
+              <path d="M27,-29 h6 l3,3 v7 h-9 z M27,-5 h6 l3,3 v7 h-9 z M27,19 h6 l3,3 v7 h-9 z" stroke-width="1.1" fill="#f3f4ef"/>
+            </g>
+            <circle cx="269" cy="116" r="5.5" fill="#28645a"/><text class="tx pol" x="269" y="119.2">+</text>
+            <circle cx="269" cy="140" r="5.5" fill="#a05d47"/><text class="tx pol" x="269" y="143.2">−</text>
+            <circle cx="269" cy="164" r="5.5" fill="#92968e"/><text class="tx pol" x="269" y="167.2">?</text>
+            <text class="tx lbl" x="300" y="205">S1 证据整理</text>
+
+            <!-- S2 layered reasoning -->
+            <g transform="translate(550,140)">
+              <g fill="none" stroke="#c9cdc3" stroke-width="1.2">
+                <path d="M-36,0 L0,-13 M-36,0 L0,13 M-36,26 L0,13 M0,-13 L36,16 M0,13 L36,16"/>
+              </g>
+              <path d="M-36,-26 L0,-13 L36,-16" fill="none" stroke="#28645a" stroke-width="2.2"/>
+              <g stroke-width="1.5">
+                <circle cx="-36" cy="-26" r="7" fill="#e4efeb" stroke="#28645a"/><circle cx="-36" cy="0" r="7" fill="#e4efeb" stroke="#28645a"/><circle cx="-36" cy="26" r="7" fill="#e4efeb" stroke="#28645a"/>
+                <circle cx="0" cy="-13" r="7" fill="#f4f2e7" stroke="#a39a6a"/><circle cx="0" cy="13" r="7" fill="#f4f2e7" stroke="#a39a6a"/>
+                <circle cx="36" cy="-16" r="7" fill="#f6ece7" stroke="#a05d47"/><circle cx="36" cy="16" r="7" fill="#f6ece7" stroke="#a05d47"/>
+              </g>
+            </g>
+            <text class="tx lbl" x="550" y="205">S2 分层推理</text>
+
+            <!-- S3 audit -->
+            <g class="la" transform="translate(790,140)">
+              <rect x="-34" y="-38" width="48" height="62" rx="3" fill="#fff"/>
+              <rect x="-28" y="-16" width="36" height="6" fill="#f6ece7" stroke="none"/>
+              <path d="M-27,-28 h32 M-27,-21 h26 M-27,-13 h32 M-27,-5 h20 M-27,3 h28 M-27,11 h22" stroke-width="1.1"/>
+              <circle cx="12" cy="8" r="17" fill="#fff"/>
+              <path d="M24,20 L36,32" stroke-width="4"/>
+              <path d="M4,8 l6,6 l11,-12" stroke="#28645a" stroke-width="2.4"/>
+            </g>
+            <text class="tx lbl" x="790" y="205">S3 审查溯源</text>
+
+            <!-- S5 outputs : three roles -->
+            <g class="la" transform="translate(985,140)">
+              <circle cx="-40" cy="-16" r="9" fill="#f6ece7"/><path d="M-56,22 v-4 a16,14 0 0 1 32,0 v4 z" fill="#f6ece7"/>
+              <circle cx="0" cy="-16" r="9" fill="#e4efeb"/><path d="M-16,22 v-4 a16,14 0 0 1 32,0 v4 z" fill="#e4efeb"/>
+              <path d="M0,9 v9 M-4.5,13.5 h9" stroke="#28645a" stroke-width="1.8"/>
+              <circle cx="40" cy="-16" r="9" fill="#f4f2e7"/><path d="M24,22 v-4 a16,14 0 0 1 32,0 v4 z" fill="#f4f2e7"/>
+              <path d="M35,19 v-4 M40,19 v-8 M45,19 v-6" stroke="#a39a6a" stroke-width="1.8"/>
+            </g>
+            <text class="tx role" x="945" y="180">患者</text><text class="tx role" x="985" y="180">医生</text><text class="tx role" x="1025" y="180">科研</text>
+            <text class="tx lbl" x="985" y="205">S5 三端交付</text>
+
+            <!-- case arrows -->
+            <g fill="none" stroke="#28645a" stroke-width="1.7" marker-end="url(#aG)">
+              <path d="M150,140 H254"/><path d="M350,140 H502"/><path d="M597,140 H750"/><path d="M834,140 H925"/>
+            </g>
+
+            <!-- ============ KNOWLEDGE GRAPH (y = 290) ============ -->
+            <path d="M550,244 V216" fill="none" stroke="#28645a" stroke-width="1.7" marker-end="url(#aG)"/>
+            <g transform="translate(550,290)">
+              <polygon points="-105,46 -65,26 105,26 65,46" fill="#e4efeb" fill-opacity=".9" stroke="#28645a" stroke-width="1.3"/>
+              <polygon points="-105,10 -65,-10 105,-10 65,10" fill="#f4f2e7" fill-opacity=".9" stroke="#a39a6a" stroke-width="1.3"/>
+              <polygon points="-105,-26 -65,-46 105,-46 65,-26" fill="#f6ece7" fill-opacity=".9" stroke="#a05d47" stroke-width="1.3"/>
+              <g stroke="#92968e" stroke-width="1" fill="none">
+                <path d="M-50,36 L-25,2 M20,32 L15,-2 M55,38 L45,3 M15,-2 L5,-34 M45,3 L40,-38"/>
+              </g>
+              <path d="M-15,40 L-25,2 L-30,-36" fill="none" stroke="#28645a" stroke-width="2"/>
+              <g stroke="none">
+                <circle cx="-50" cy="36" r="3.6" fill="#28645a"/><circle cx="-15" cy="40" r="3.6" fill="#28645a"/><circle cx="20" cy="32" r="3.6" fill="#28645a"/><circle cx="55" cy="38" r="3.6" fill="#28645a"/>
+                <circle cx="-25" cy="2" r="3.6" fill="#8a7f4d"/><circle cx="15" cy="-2" r="3.6" fill="#8a7f4d"/><circle cx="45" cy="3" r="3.6" fill="#8a7f4d"/>
+                <circle cx="-30" cy="-36" r="3.6" fill="#a05d47"/><circle cx="5" cy="-34" r="3.6" fill="#a05d47"/><circle cx="40" cy="-38" r="3.6" fill="#a05d47"/>
+              </g>
+              <text class="tx layer g" x="-124" y="41">E</text>
+              <text class="tx layer m" x="-124" y="5">M</text>
+              <text class="tx layer w" x="-124" y="-31">D</text>
+              <g transform="translate(96,-52)">
+                <path d="M0,0 h24 l9,8 -9,8 h-24 z" fill="#f6ece7" stroke="#a05d47" stroke-width="1.2"/>
+                <text class="tx ver" x="12" y="11.8">v2</text>
+              </g>
+            </g>
+            <text class="tx lbl" x="550" y="358">E–M–D 版本化知识图谱</text>
+
+            <!-- ============ KNOWLEDGE LANE (y = 440) ============ -->
+            <path d="M650,402 C650,370 290,370 290,402" fill="none" stroke="#a05d47" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
+            <path d="M850,412 V290 H646" fill="none" stroke="#a05d47" stroke-width="1.7" marker-end="url(#aW)"/>
+
+            <!-- new guideline book -->
+            <g class="la" transform="translate(110,440)">
+              <path d="M-34,-14 C-22,-20 -8,-20 0,-12 C8,-20 22,-20 34,-14 V22 C22,16 8,16 0,24 C-8,16 -22,16 -34,22 Z" fill="#fff"/>
+              <path d="M0,-12 V24"/>
+              <path d="M-26,-4 q10,-4 20,0 M-26,4 q10,-4 20,0 M-26,12 q10,-4 20,0 M6,-4 q10,-4 20,0 M6,4 q10,-4 20,0 M6,12 q10,-4 20,0" stroke-width="1.1"/>
+              <path d="M32,-34 v10 M27,-29 h10" stroke="#a05d47" stroke-width="2"/>
+            </g>
+            <text class="tx lbl" x="110" y="505">新指南 · 术语</text>
+
+            <!-- K1 entity diff -->
+            <g class="la" transform="translate(290,440)">
+              <rect x="-40" y="-28" width="32" height="44" rx="3" fill="#fff"/>
+              <path d="M-34,-19 h20 M-34,-12 h16 M-34,-5 h20 M-34,2 h14" stroke-width="1.1"/>
+              <rect x="4" y="-28" width="32" height="44" rx="3" fill="#fff"/>
+              <path d="M10,-19 h20 M10,2 h14 M10,9 h18" stroke-width="1.1"/>
+              <path d="M10,-8 h20" stroke="#a05d47" stroke-width="2.6"/>
+              <path d="M-6,-6 h8 M-6,-2 h8" stroke="#92968e" stroke-width="1.2"/>
+            </g>
+            <circle cx="282" cy="412" r="7" fill="#a05d47"/><text class="tx pol" x="282" y="415.5">−</text>
+            <circle cx="326" cy="412" r="7" fill="#28645a"/><text class="tx pol" x="326" y="415.5">+</text>
+            <text class="tx lbl" x="290" y="505">K1 变更检测</text>
+
+            <!-- snapshot -->
+            <g class="la" transform="translate(470,440)">
+              <path d="M-34,-20 v-10 h10 M24,-30 h10 v10 M34,20 v10 h-10 M-24,30 h-10 v-10" stroke-width="2"/>
+              <path d="M-14,8 L0,-10 L16,4 L4,16 Z M0,-10 L4,16" stroke-width="1.2" stroke="#92968e"/>
+              <circle cx="-14" cy="8" r="4.5" fill="#e4efeb"/><circle cx="0" cy="-10" r="4.5" fill="#f4f2e7"/>
+              <circle cx="16" cy="4" r="4.5" fill="#f6ece7"/><circle cx="4" cy="16" r="4.5" fill="#e4efeb"/>
+            </g>
+            <text class="tx lbl" x="470" y="505">冻结快照</text>
+
+            <!-- review + regression -->
+            <g class="la" transform="translate(650,440)">
+              <rect x="-26" y="-30" width="48" height="62" rx="4" fill="#fff"/>
+              <rect x="-11" y="-36" width="18" height="10" rx="3" fill="#f3f4ef"/>
+              <rect x="-18" y="-17" width="10" height="10" rx="2"/><rect x="-18" y="-1" width="10" height="10" rx="2"/><rect x="-18" y="15" width="10" height="10" rx="2"/>
+              <path d="M-16,-12 l3,3 l6,-7 M-16,4 l3,3 l6,-7 M-16,20 l3,3 l6,-7" stroke="#28645a" stroke-width="1.8"/>
+              <path d="M-2,-12 h16 M-2,4 h16 M-2,20 h12" stroke-width="1.1"/>
+            </g>
+            <text class="tx lbl" x="650" y="505">审核 + 病例回归</text>
+
+            <!-- K2 publish -->
+            <g transform="translate(850,440)">
+              <g transform="translate(-46,-10)"><path d="M0,0 h24 l9,9 -9,9 h-24 z" fill="#eef0ec" stroke="#92968e" stroke-width="1.4"/><text class="tx ver n" x="12" y="13">v1</text></g>
+              <path d="M-9,-1 h10" fill="none" stroke="#a05d47" stroke-width="1.6" marker-end="url(#aW)"/>
+              <g transform="translate(6,-10)"><path d="M0,0 h24 l9,9 -9,9 h-24 z" fill="#f6ece7" stroke="#a05d47" stroke-width="1.4"/><text class="tx ver" x="12" y="13">v2</text></g>
+              <path d="M22,14 C18,34 -22,34 -30,14" fill="none" stroke="#92968e" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#aN)"/>
+            </g>
+            <text class="tx lbl" x="850" y="505">K2 发布 · 可回滚</text>
+
+            <!-- knowledge arrows -->
+            <g fill="none" stroke="#a05d47" stroke-width="1.7" marker-end="url(#aW)">
+              <path d="M152,440 H244"/><path d="M340,440 H430"/><path d="M510,440 H616"/><path d="M682,440 H798"/>
+            </g>
+
+            <!-- ============ MCP layer ============ -->
+            <rect x="36" y="524" width="1028" height="30" rx="8" fill="#f3f4ef" stroke="#dfe2da"/>
+            <text class="tx mcp" x="52" y="544">MCP × 30</text>
+            <g fill="none" stroke-width="1.4">
+              <g stroke="#28645a">
+                <g transform="translate(170,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(250,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(330,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(410,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(490,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#e4efeb"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+              </g>
+              <g stroke="#a05d47">
+                <g transform="translate(570,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f6ece7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(650,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f6ece7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(730,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f6ece7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(810,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f6ece7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+                <g transform="translate(890,539)"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#f6ece7"/><path d="M-12,-3 h-6 M-12,3 h-6 M12,0 h7"/></g>
+              </g>
+            </g>
+            <text class="tx small n" x="1048" y="543.5" text-anchor="end">9 项跨 Skill 复用</text>
+          </svg>
+        </div>
+        <figcaption>
+          <b>图 2.</b> MediPrism 总体架构。　<span class="lg g"></span>病例服务　<span class="lg w"></span>知识维护　<span class="lg d"></span>回流（追问 · 修订 · 退回）
+        </figcaption>
+      </figure>
+
+      <div class="tech-grid reveal">
+        <article class="tech">
+          <span class="tech-no">01 · 资产激活</span>
+          <h3>多模态证据形成</h3>
+          <p>OCR 与医学视觉语言模型 MAIRA-2 读取病历、检验与胸片，实体链接到统一医学概念，每条证据保留<b>时间、极性（阳性 / 阴性 / 不确定）与原文位置</b>。</p>
+        </article>
+        <article class="tech">
+          <span class="tech-no">02 · 算法创新</span>
+          <h3>E–M–D 可溯源推理</h3>
+          <p>沿“证据→机制→决策”两阶段多跳推理，图谱约束候选与可引用证据，经结构化审查后<b>逐段回查原文与原图</b>。</p>
+          <div class="path"><span class="e">空气支气管征</span><i>→</i><span class="m">肺泡充填</span><i>→</i><span class="d">肺炎</span></div>
+        </article>
+        <article class="tech">
+          <span class="tech-no">03 · 算法创新</span>
+          <h3>知识半自动增量更新</h3>
+          <p>借鉴 EDC 识别新增、修订、停用、合并、拆分与冲突六类<b>实体级变更</b>，冻结快照经固定病例回归与医生审核后发布，可追溯、可回滚。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4 · DEMO ================= -->
+  <section class="section tinted" id="demo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">System walkthrough</p>
+        <h2 class="section-title">同一份病例，三种用法</h2>
+        <p class="section-sub">以模拟胸部病例与一次图谱更新为例，展示 Nexent 上的真实运行界面。点击截图可放大。</p>
+      </div>
+
+      <div class="tabs reveal" role="tablist">
+        <button class="tab is-active" role="tab" data-tab="patient">患者 · 导诊追问</button>
+        <button class="tab" role="tab" data-tab="doctor">医生 · 溯源核查</button>
+        <button class="tab" role="tab" data-tab="knowledge">知识 · 变更审核</button>
+      </div>
+
+      <div class="tab-panel is-active" id="tab-patient" role="tabpanel">
+        <div class="shot-row">
+          <figure class="shot"><img src="static/images/patient_clarify.png" alt="缺口转化为带选项的澄清问题" loading="lazy"><figcaption><b>01</b>缺失信息转为可点选的澄清问题</figcaption></figure>
+          <figure class="shot"><img src="static/images/patient_report.png" alt="报告要点与首选科室" loading="lazy"><figcaption><b>02</b>回填后给出报告要点与首选科室</figcaption></figure>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-doctor" role="tabpanel">
+        <div class="shot-row">
+          <figure class="shot"><img src="static/images/doctor_report.png" alt="材料登记与证据概览" loading="lazy"><figcaption><b>01</b>材料来源、原文定位与证据概览</figcaption></figure>
+          <figure class="shot"><img src="static/images/doctor_points.png" alt="临床要点与推理状态" loading="lazy"><figcaption><b>02</b>主要证据链、并行方向与推理状态</figcaption></figure>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-knowledge" role="tabpanel">
+        <div class="shot-row">
+          <figure class="shot"><img src="static/images/kg_overview.png" alt="候选变更集概览" loading="lazy"><figcaption><b>01</b>候选变更集：新增、修订、冲突、合并</figcaption></figure>
+          <figure class="shot"><img src="static/images/kg_detail.png" alt="逐条变更依据" loading="lazy"><figcaption><b>02</b>逐条列出变更前后、原文页码与理由</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5 · RESULTS ================= -->
+  <section class="section" id="results">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Results</p>
+        <h2 class="section-title">更准、更快、可落地</h2>
+        <p class="section-sub">方法基础 GastroMAS 获 <b>IEEE BIBM 2026</b> 录用；并在胸部 X 线场景完成增量更新、推理质量与多轮演化三组对照实验。</p>
+      </div>
+
+      <figure class="chart reveal">
+        <img src="static/images/quant_results.svg" alt="知识更新与病例推理的定量实验结果" loading="lazy">
+        <figcaption><b>图 3.</b> 增量更新效率、推理质量与耗时、多轮演化有效性三组对照实验（胸部 X 线场景）。</figcaption>
+      </figure>
+
+      <div class="metric-row reveal">
+        <div class="metric"><span>首选答案准确率</span><b>84.58%</b><p>较纯 LLM +18.91 pp，较 LLM+Skill +2.99 pp</p></div>
+        <div class="metric"><span>多模态病例 Top-1</span><b>86.07%</b><p>201 例去标识化病例，较 MDAgents +9.12 pp</p></div>
+        <div class="metric"><span>增量更新加速</span><b>4.18×</b><p>新增 5% 文本时，55.6 分钟缩短至 13.3 分钟</p></div>
+        <div class="metric is-warm"><span>医生盲评（1–5 分）</span><b>+0.86</b><p>证据链 +0.93，机制解释 +1.24（29 例配对）</p></div>
+      </div>
+
+      <div class="honor reveal">
+        <div class="honor-head">
+          <div>
+            <p class="eyebrow">Field validation</p>
+            <h3>医院合作与获奖</h3>
+          </div>
+          <div class="honor-stats">
+            <div><b>18 → 22</b><span>医生半天接诊量（人次）</span></div>
+            <div><b>9.5 → 7</b><span>单均问诊时间（分钟）</span></div>
+          </div>
+        </div>
+        <div class="honor-grid">
+          <figure class="honor-item">
+            <img class="photo" src="static/images/contest.jpg" alt="2026 模拟医学创新大赛参赛现场" loading="lazy">
+            <figcaption><b>参赛现场</b>合作医院福建省儿童医院依托本项目导诊方案，参加中国医院协会 2026 模拟医学创新大赛</figcaption>
+          </figure>
+          <figure class="honor-item">
+            <img class="doc" src="static/images/certificate.jpg" alt="最具应变能力选手获奖证书" loading="lazy">
+            <figcaption><b>获奖证书</b>AI+软件/硬件设备创新赛道 · 最具应变能力选手</figcaption>
+          </figure>
+          <figure class="honor-item">
+            <img class="doc framed" src="static/images/gastromas_paper.jpg" alt="GastroMAS 论文首页" loading="lazy">
+            <figcaption><b>论文背书</b>GastroMAS · IEEE BIBM 2026</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 医路有据 MediPrism 团队 · 武汉大学　|　系统输出仅供导诊与理解参考，诊断与用药以专业医师意见为准。</p>
+    </div>
+  </footer>
+</body>
+</html>
