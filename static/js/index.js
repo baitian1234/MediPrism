@@ -1,15 +1,32 @@
 // MediPrism project page interactions
 (function () {
-  // ---------- Tabs ----------
-  var tabs = document.querySelectorAll(".tab");
-  tabs.forEach(function (tab) {
+  // ---------- Tabs (sliding ink + directional entrance) ----------
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs .tab"));
+  var ink = document.querySelector(".tab-ink");
+  var current = 0;
+  function moveInk() {
+    var t = tabs[current];
+    if (!ink || !t) return;
+    ink.style.width = t.offsetWidth + "px";
+    ink.style.transform = "translateX(" + t.offsetLeft + "px)";
+  }
+  tabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () {
+      if (i === current) return;
+      var dir = i > current ? "from-right" : "from-left";
+      current = i;
       tabs.forEach(function (t) { t.classList.toggle("is-active", t === tab); });
       document.querySelectorAll(".tab-panel").forEach(function (p) {
-        p.classList.toggle("is-active", p.id === "tab-" + tab.dataset.tab);
+        var on = p.id === "tab-" + tab.dataset.tab;
+        p.classList.remove("from-left", "from-right", "is-active");
+        if (on) { void p.offsetWidth; p.classList.add(dir, "is-active"); }
       });
+      moveInk();
     });
   });
+  moveInk();
+  window.addEventListener("resize", moveInk);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
 
   // ---------- Lightbox ----------
   var lb = document.createElement("div");
@@ -33,8 +50,11 @@
   var topBtn = document.querySelector(".scroll-to-top");
   var links = Array.prototype.slice.call(document.querySelectorAll(".topnav-links a"));
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var progress = document.querySelector(".progress");
   function onScroll() {
     var y = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
     nav.classList.toggle("visible", y > 380);
     topBtn.classList.toggle("visible", y > 600);
     var current = -1;
@@ -57,6 +77,38 @@
   } else {
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
+
+  // ---------- Architecture arrows: draw in when visible, loops keep flowing ----------
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".arch-fig svg").forEach(function (svg) {
+    var draws = [];
+    svg.querySelectorAll("path").forEach(function (p) {
+      var hasMarker = p.getAttribute("marker-end") || (p.parentNode.getAttribute && p.parentNode.getAttribute("marker-end"));
+      if (!hasMarker) return;
+      if (p.getAttribute("stroke-dasharray")) { p.classList.add("flowing"); return; }
+      if (reduce) return;
+      var len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      p.style.opacity = 0;
+      p.classList.add("draw");
+      draws.push(p);
+    });
+    if (!draws.length) return;
+    function run() {
+      draws.forEach(function (p, i) {
+        p.style.transitionDelay = (i * 110) + "ms";
+        p.style.strokeDashoffset = 0;
+        p.style.opacity = 1;
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      var aio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { run(); aio.disconnect(); } });
+      }, { threshold: 0.3 });
+      aio.observe(svg);
+    } else { run(); }
+  });
 
   // ---------- Count-up stats ----------
   function countUp(el) {

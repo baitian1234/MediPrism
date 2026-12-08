@@ -15,6 +15,7 @@
   <script defer src="static/js/index.js"></script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
 
   <nav class="topnav" aria-label="页面导航">
     <div class="container">
@@ -70,7 +71,7 @@
         把分散资料整理成<strong>可溯源的病例证据</strong>，经 <strong>E–M–D 分层知识图谱</strong>推理后按角色交付给患者、医生与科研人员；
         同时以<strong>实体级变更检测</strong>让知识库半自动、可回滚地持续进化。
       </p>
-      <div class="stat-band">
+      <div class="stat-band reveal stagger">
         <div class="stat"><b><span data-count="84.58">84.58</span><small>%</small></b><span>分层推理首选答案准确率<br>较纯大模型 +18.91 pp</span></div>
         <div class="stat"><b><span data-count="4.18">4.18</span><small>×</small></b><span>知识增量更新提速<br>相对全量重建</span></div>
         <div class="stat"><b><span data-count="1957" data-comma="1">1,957</span></b><span>胸片专科图谱节点<br>3,885 条可溯源关系</span></div>
@@ -101,21 +102,21 @@
 
             <!-- connectors -->
             <g stroke="#c9cdc3" stroke-width="1.4" stroke-dasharray="4 5" fill="none">
-              <path d="M550,230 L300,82"/><path d="M550,230 L215,232"/><path d="M550,230 L300,382"/>
-              <path d="M550,230 L820,142"/><path d="M550,230 L820,322"/>
+              <path class="conn c1" d="M550,230 L300,82"/><path class="conn c2" d="M550,230 L215,232"/><path class="conn c3" d="M550,230 L300,382"/>
+              <path class="conn c4" d="M550,230 L820,142"/><path class="conn c5" d="M550,230 L820,322"/>
             </g>
             <!-- friction markers -->
             <g class="xmark">
-              <g transform="translate(404.5,143.9)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
-              <g transform="translate(358.5,231.1)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
-              <g transform="translate(404.5,318.5)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
-              <g transform="translate(707.8,178.6)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
-              <g transform="translate(707.7,283.7)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g class="x1" transform="translate(404.5,143.9)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g class="x2" transform="translate(358.5,231.1)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g class="x3" transform="translate(404.5,318.5)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g class="x4" transform="translate(707.8,178.6)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
+              <g class="x5" transform="translate(707.7,283.7)"><circle r="9"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5"/></g>
             </g>
 
             <!-- hub : hospital -->
             <circle cx="550" cy="230" r="92" fill="#f7f8f4" stroke="#2b2f2a" stroke-width="1.6"/>
-            <circle cx="550" cy="230" r="80" fill="none" stroke="#c9cdc3" stroke-width="1.2" stroke-dasharray="2 5"/>
+            <circle class="hub-ring" cx="550" cy="230" r="80" fill="none" stroke="#c9cdc3" stroke-width="1.2" stroke-dasharray="2 5"/>
             <g class="la">
               <path d="M506,232 H594"/>
               <rect x="520" y="192" width="60" height="40" fill="#fff"/>
@@ -128,7 +129,7 @@
             <text class="tx hub-t" x="550" y="260">医疗机构</text>
             <text class="tx hub-s" x="550" y="280">沉睡资料 · 三类用户</text>
 
-            <!-- 01 资料分散 -->
+            <g class="sat s1"><!-- 01 资料分散 -->
             <g transform="translate(300,82)">
               <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
               <g class="la">
@@ -141,9 +142,9 @@
             </g>
             <text class="tx p-title" x="242" y="70" text-anchor="end">资料分散</text>
             <text class="tx p-stat g" x="242" y="101" text-anchor="end">77.9%</text>
-            <text class="tx p-lbl" x="242" y="120" text-anchor="end">患者需带两类以上资料</text>
+            <text class="tx p-lbl" x="242" y="120" text-anchor="end">患者需带两类以上资料</text></g>
 
-            <!-- 02 依据难溯源 -->
+            <g class="sat s2"><!-- 02 依据难溯源 -->
             <g transform="translate(215,232)">
               <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
               <g class="la">
@@ -159,9 +160,9 @@
             </g>
             <text class="tx p-title" x="157" y="220" text-anchor="end">依据难溯源</text>
             <text class="tx p-stat g" x="157" y="251" text-anchor="end">60.3%</text>
-            <text class="tx p-lbl" x="157" y="270" text-anchor="end">医生担忧核对负担</text>
+            <text class="tx p-lbl" x="157" y="270" text-anchor="end">医生担忧核对负担</text></g>
 
-            <!-- 03 知识更新快 -->
+            <g class="sat s3"><!-- 03 知识更新快 -->
             <g transform="translate(300,382)">
               <circle r="44" fill="#e4efeb" stroke="#28645a" stroke-width="1.6"/>
               <g class="la">
@@ -175,9 +176,9 @@
             </g>
             <text class="tx p-title" x="242" y="370" text-anchor="end">知识更新快</text>
             <text class="tx p-stat g" x="242" y="401" text-anchor="end">34 项</text>
-            <text class="tx p-lbl" x="242" y="420" text-anchor="end">数据元标准同年施行</text>
+            <text class="tx p-lbl" x="242" y="420" text-anchor="end">数据元标准同年施行</text></g>
 
-            <!-- 04 病情说不全 -->
+            <g class="sat s4"><!-- 04 病情说不全 -->
             <g transform="translate(820,142)">
               <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
               <g class="la">
@@ -190,9 +191,9 @@
             </g>
             <text class="tx p-title" x="878" y="132">病情说不全</text>
             <text class="tx p-stat w" x="878" y="163">88.2%</text>
-            <text class="tx p-lbl" x="878" y="182">医生需反复补问</text>
+            <text class="tx p-lbl" x="878" y="182">医生需反复补问</text></g>
 
-            <!-- 05 报告看不懂 -->
+            <g class="sat s5"><!-- 05 报告看不懂 -->
             <g transform="translate(820,322)">
               <circle r="44" fill="#f6ece7" stroke="#a05d47" stroke-width="1.6"/>
               <g class="la">
@@ -205,7 +206,7 @@
             </g>
             <text class="tx p-title" x="878" y="312">报告看不懂</text>
             <text class="tx p-stat w" x="878" y="343">77.0%</text>
-            <text class="tx p-lbl" x="878" y="362">患者看不懂术语</text>
+            <text class="tx p-lbl" x="878" y="362">患者看不懂术语</text></g>
           </svg>
         </div>
         <figcaption><b>图 1.</b> 五项核心痛点，数据来自 5 家医院 562 位患者、68 位医生的问卷调研。</figcaption>
@@ -249,16 +250,16 @@
             <text class="tx q-w2" x="450" y="75.5">?</text>
             <text class="tx small w" x="450" y="49" text-anchor="middle">S4 补充追问</text>
 
-            <!-- inputs -->
+            <g class="step"><!-- inputs -->
             <g class="la" transform="translate(110,140)">
               <g transform="rotate(-10)"><rect x="-40" y="-34" width="34" height="44" rx="3" fill="#fff"/><path d="M-34,-25 h20 M-34,-18 h22 M-34,-11 h16 M-34,-4 h20" stroke-width="1.1"/></g>
               <g transform="rotate(7)"><rect x="-8" y="-38" width="38" height="44" rx="3" fill="#eef0ec"/><path d="M11,-33 v32 M11,-29 q-8,1 -12,6 M11,-29 q8,1 12,6 M11,-21 q-8,1 -12,6 M11,-21 q8,1 12,6 M11,-13 q-8,1 -12,6 M11,-13 q8,1 12,6" stroke-width="1.1"/></g>
               <rect x="-14" y="6" width="40" height="28" rx="3" fill="#fff"/><path d="M-14,15 h40 M-14,24 h40 M0,6 v28 M13,6 v28" stroke-width="1.1"/>
               <path d="M-44,14 h18 a3,3 0 0 1 3,3 v10 a3,3 0 0 1 -3,3 h-10 l-6,5 v-5 h-2 a3,3 0 0 1 -3,-3 v-10 a3,3 0 0 1 3,-3 z" fill="#f6ece7"/>
             </g>
-            <text class="tx lbl" x="110" y="205">多源资料</text>
+            <text class="tx lbl" x="110" y="205">多源资料</text></g>
 
-            <!-- S1 evidence cards -->
+            <g class="step"><!-- S1 evidence cards -->
             <g class="la" transform="translate(300,140)">
               <rect x="-42" y="-33" width="84" height="18" rx="4" fill="#fff"/>
               <rect x="-42" y="-9" width="84" height="18" rx="4" fill="#fff"/>
@@ -269,9 +270,9 @@
             <circle cx="269" cy="116" r="5.5" fill="#28645a"/><text class="tx pol" x="269" y="119.2">+</text>
             <circle cx="269" cy="140" r="5.5" fill="#a05d47"/><text class="tx pol" x="269" y="143.2">−</text>
             <circle cx="269" cy="164" r="5.5" fill="#92968e"/><text class="tx pol" x="269" y="167.2">?</text>
-            <text class="tx lbl" x="300" y="205">S1 证据整理</text>
+            <text class="tx lbl" x="300" y="205">S1 证据整理</text></g>
 
-            <!-- S2 layered reasoning -->
+            <g class="step"><!-- S2 layered reasoning -->
             <g transform="translate(550,140)">
               <g fill="none" stroke="#c9cdc3" stroke-width="1.2">
                 <path d="M-36,0 L0,-13 M-36,0 L0,13 M-36,26 L0,13 M0,-13 L36,16 M0,13 L36,16"/>
@@ -283,9 +284,9 @@
                 <circle cx="36" cy="-16" r="7" fill="#f6ece7" stroke="#a05d47"/><circle cx="36" cy="16" r="7" fill="#f6ece7" stroke="#a05d47"/>
               </g>
             </g>
-            <text class="tx lbl" x="550" y="205">S2 分层推理</text>
+            <text class="tx lbl" x="550" y="205">S2 分层推理</text></g>
 
-            <!-- S3 audit -->
+            <g class="step"><!-- S3 audit -->
             <g class="la" transform="translate(790,140)">
               <rect x="-34" y="-38" width="48" height="62" rx="3" fill="#fff"/>
               <rect x="-28" y="-16" width="36" height="6" fill="#f6ece7" stroke="none"/>
@@ -294,9 +295,9 @@
               <path d="M24,20 L36,32" stroke-width="4"/>
               <path d="M4,8 l6,6 l11,-12" stroke="#28645a" stroke-width="2.4"/>
             </g>
-            <text class="tx lbl" x="790" y="205">S3 审查溯源</text>
+            <text class="tx lbl" x="790" y="205">S3 审查溯源</text></g>
 
-            <!-- S5 outputs : three roles -->
+            <g class="step"><!-- S5 outputs : three roles -->
             <g class="la" transform="translate(985,140)">
               <circle cx="-40" cy="-16" r="9" fill="#f6ece7"/><path d="M-56,22 v-4 a16,14 0 0 1 32,0 v4 z" fill="#f6ece7"/>
               <circle cx="0" cy="-16" r="9" fill="#e4efeb"/><path d="M-16,22 v-4 a16,14 0 0 1 32,0 v4 z" fill="#e4efeb"/>
@@ -305,7 +306,7 @@
               <path d="M35,19 v-4 M40,19 v-8 M45,19 v-6" stroke="#a39a6a" stroke-width="1.8"/>
             </g>
             <text class="tx role" x="945" y="180">患者</text><text class="tx role" x="985" y="180">医生</text><text class="tx role" x="1025" y="180">科研</text>
-            <text class="tx lbl" x="985" y="205">S5 三端交付</text>
+            <text class="tx lbl" x="985" y="205">S5 三端交付</text></g>
 
             <!-- case arrows -->
             <g fill="none" stroke="#28645a" stroke-width="1.7" marker-end="url(#aG)">
@@ -314,7 +315,7 @@
 
             <!-- ============ KNOWLEDGE GRAPH (y = 290) ============ -->
             <path d="M550,244 V216" fill="none" stroke="#28645a" stroke-width="1.7" marker-end="url(#aG)"/>
-            <g transform="translate(550,290)">
+            <g class="step graph"><g transform="translate(550,290)">
               <polygon points="-105,46 -65,26 105,26 65,46" fill="#e4efeb" fill-opacity=".9" stroke="#28645a" stroke-width="1.3"/>
               <polygon points="-105,10 -65,-10 105,-10 65,10" fill="#f4f2e7" fill-opacity=".9" stroke="#a39a6a" stroke-width="1.3"/>
               <polygon points="-105,-26 -65,-46 105,-46 65,-26" fill="#f6ece7" fill-opacity=".9" stroke="#a05d47" stroke-width="1.3"/>
@@ -335,22 +336,22 @@
                 <text class="tx ver" x="12" y="11.8">v2</text>
               </g>
             </g>
-            <text class="tx lbl" x="550" y="358">E–M–D 版本化知识图谱</text>
+            <text class="tx lbl" x="550" y="358">E–M–D 版本化知识图谱</text></g>
 
             <!-- ============ KNOWLEDGE LANE (y = 440) ============ -->
             <path d="M650,402 C650,370 290,370 290,402" fill="none" stroke="#a05d47" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#aW)"/>
             <path d="M850,412 V290 H646" fill="none" stroke="#a05d47" stroke-width="1.7" marker-end="url(#aW)"/>
 
-            <!-- new guideline book -->
+            <g class="step"><!-- new guideline book -->
             <g class="la" transform="translate(110,440)">
               <path d="M-34,-14 C-22,-20 -8,-20 0,-12 C8,-20 22,-20 34,-14 V22 C22,16 8,16 0,24 C-8,16 -22,16 -34,22 Z" fill="#fff"/>
               <path d="M0,-12 V24"/>
               <path d="M-26,-4 q10,-4 20,0 M-26,4 q10,-4 20,0 M-26,12 q10,-4 20,0 M6,-4 q10,-4 20,0 M6,4 q10,-4 20,0 M6,12 q10,-4 20,0" stroke-width="1.1"/>
               <path d="M32,-34 v10 M27,-29 h10" stroke="#a05d47" stroke-width="2"/>
             </g>
-            <text class="tx lbl" x="110" y="505">新指南 · 术语</text>
+            <text class="tx lbl" x="110" y="505">新指南 · 术语</text></g>
 
-            <!-- K1 entity diff -->
+            <g class="step"><!-- K1 entity diff -->
             <g class="la" transform="translate(290,440)">
               <rect x="-40" y="-28" width="32" height="44" rx="3" fill="#fff"/>
               <path d="M-34,-19 h20 M-34,-12 h16 M-34,-5 h20 M-34,2 h14" stroke-width="1.1"/>
@@ -361,18 +362,18 @@
             </g>
             <circle cx="282" cy="412" r="7" fill="#a05d47"/><text class="tx pol" x="282" y="415.5">−</text>
             <circle cx="326" cy="412" r="7" fill="#28645a"/><text class="tx pol" x="326" y="415.5">+</text>
-            <text class="tx lbl" x="290" y="505">K1 变更检测</text>
+            <text class="tx lbl" x="290" y="505">K1 变更检测</text></g>
 
-            <!-- snapshot -->
+            <g class="step"><!-- snapshot -->
             <g class="la" transform="translate(470,440)">
               <path d="M-34,-20 v-10 h10 M24,-30 h10 v10 M34,20 v10 h-10 M-24,30 h-10 v-10" stroke-width="2"/>
               <path d="M-14,8 L0,-10 L16,4 L4,16 Z M0,-10 L4,16" stroke-width="1.2" stroke="#92968e"/>
               <circle cx="-14" cy="8" r="4.5" fill="#e4efeb"/><circle cx="0" cy="-10" r="4.5" fill="#f4f2e7"/>
               <circle cx="16" cy="4" r="4.5" fill="#f6ece7"/><circle cx="4" cy="16" r="4.5" fill="#e4efeb"/>
             </g>
-            <text class="tx lbl" x="470" y="505">冻结快照</text>
+            <text class="tx lbl" x="470" y="505">冻结快照</text></g>
 
-            <!-- review + regression -->
+            <g class="step"><!-- review + regression -->
             <g class="la" transform="translate(650,440)">
               <rect x="-26" y="-30" width="48" height="62" rx="4" fill="#fff"/>
               <rect x="-11" y="-36" width="18" height="10" rx="3" fill="#f3f4ef"/>
@@ -380,16 +381,16 @@
               <path d="M-16,-12 l3,3 l6,-7 M-16,4 l3,3 l6,-7 M-16,20 l3,3 l6,-7" stroke="#28645a" stroke-width="1.8"/>
               <path d="M-2,-12 h16 M-2,4 h16 M-2,20 h12" stroke-width="1.1"/>
             </g>
-            <text class="tx lbl" x="650" y="505">审核 + 病例回归</text>
+            <text class="tx lbl" x="650" y="505">审核 + 病例回归</text></g>
 
-            <!-- K2 publish -->
+            <g class="step"><!-- K2 publish -->
             <g transform="translate(850,440)">
               <g transform="translate(-46,-10)"><path d="M0,0 h24 l9,9 -9,9 h-24 z" fill="#eef0ec" stroke="#92968e" stroke-width="1.4"/><text class="tx ver n" x="12" y="13">v1</text></g>
               <path d="M-9,-1 h10" fill="none" stroke="#a05d47" stroke-width="1.6" marker-end="url(#aW)"/>
               <g transform="translate(6,-10)"><path d="M0,0 h24 l9,9 -9,9 h-24 z" fill="#f6ece7" stroke="#a05d47" stroke-width="1.4"/><text class="tx ver" x="12" y="13">v2</text></g>
               <path d="M22,14 C18,34 -22,34 -30,14" fill="none" stroke="#92968e" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#aN)"/>
             </g>
-            <text class="tx lbl" x="850" y="505">K2 发布 · 可回滚</text>
+            <text class="tx lbl" x="850" y="505">K2 发布 · 可回滚</text></g>
 
             <!-- knowledge arrows -->
             <g fill="none" stroke="#a05d47" stroke-width="1.7" marker-end="url(#aW)">
@@ -423,7 +424,7 @@
         </figcaption>
       </figure>
 
-      <div class="tech-grid reveal">
+      <div class="tech-grid reveal stagger">
         <article class="tech">
           <span class="tech-no">01 · 资产激活</span>
           <h3>多模态证据形成</h3>
@@ -457,6 +458,7 @@
         <button class="tab is-active" role="tab" data-tab="patient">患者 · 导诊追问</button>
         <button class="tab" role="tab" data-tab="doctor">医生 · 溯源核查</button>
         <button class="tab" role="tab" data-tab="knowledge">知识 · 变更审核</button>
+        <span class="tab-ink" aria-hidden="true"></span>
       </div>
 
       <div class="tab-panel is-active" id="tab-patient" role="tabpanel">
@@ -494,7 +496,7 @@
         <figcaption><b>图 3.</b> 增量更新效率、推理质量与耗时、多轮演化有效性三组对照实验（胸部 X 线场景）。</figcaption>
       </figure>
 
-      <div class="metric-row reveal">
+      <div class="metric-row reveal stagger">
         <div class="metric"><span>首选答案准确率</span><b>84.58%</b><p>较纯 LLM +18.91 pp，较 LLM+Skill +2.99 pp</p></div>
         <div class="metric"><span>多模态病例 Top-1</span><b>86.07%</b><p>201 例去标识化病例，较 MDAgents +9.12 pp</p></div>
         <div class="metric"><span>增量更新加速</span><b>4.18×</b><p>新增 5% 文本时，55.6 分钟缩短至 13.3 分钟</p></div>
@@ -512,7 +514,7 @@
             <div><b>9.5 → 7</b><span>单均问诊时间（分钟）</span></div>
           </div>
         </div>
-        <div class="honor-grid">
+        <div class="honor-grid reveal stagger">
           <figure class="honor-item">
             <img class="photo" src="static/images/contest.jpg" alt="2026 模拟医学创新大赛参赛现场" loading="lazy">
             <figcaption><b>参赛现场</b>合作医院福建省儿童医院依托本项目导诊方案，参加中国医院协会 2026 模拟医学创新大赛</figcaption>
